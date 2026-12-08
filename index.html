@@ -468,11 +468,12 @@ div[style*="border-radius: 14px; margin-bottom: 1rem; overflow: hidden"]:hover{b
   .cs-5col{grid-template-columns:1fr!important}
 }
   .cs-avis-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .cs-avis-track{display:flex;gap:2rem;width:max-content;padding:4px 0 8px;animation:cs-avis-defile var(--cs-avis-duree,40s) linear infinite}
-  .cs-avis-wrap:hover .cs-avis-track,.cs-avis-wrap.pause .cs-avis-track{animation-play-state:paused}
+  .cs-avis-track{display:flex;gap:2rem;width:max-content;padding:4px 0 8px;animation:cs-avis-defile 120s linear infinite}
+  .cs-avis-wrap:hover .cs-avis-track{animation-play-state:paused}
   .cs-avis-card{flex:0 0 360px;box-sizing:border-box}
-  @media (max-width:680px){.cs-avis-card{flex-basis:280px}.cs-avis-track{gap:1.2rem}}
-  @keyframes cs-avis-defile{from{transform:translateX(0)}to{transform:translateX(calc(-50% - var(--cs-avis-demi-gap,1rem)))}}
+  @media (max-width:680px){.cs-avis-card{flex-basis:280px}.cs-avis-track{gap:1.2rem;animation-name:cs-avis-defile-m;animation-duration:90s}}
+  @keyframes cs-avis-defile{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 1rem))}}
+  @keyframes cs-avis-defile-m{from{transform:translateX(0)}to{transform:translateX(calc(-50% - .6rem))}}
 </style>
 </helmet>
 
@@ -743,7 +744,56 @@ div[style*="border-radius: 14px; margin-bottom: 1rem; overflow: hidden"]:hover{b
         <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Dominique, 58 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Prilly</div></div>
       </div>
     </div>
-    <!-- NOUVEL AVIS : copier un bloc "cs-avis-card" ci-dessus et remplacer le texte, l'initiale, le prénom, l'âge et la ville -->
+    <!-- NOUVEL AVIS : copier un bloc "cs-avis-card" et le coller 2 fois (une fois dans chaque serie ci-dessus et ci-dessous) -->
+    <!-- Copie identique des avis pour une boucle sans fin -->
+    <div class="cs-avis-card" aria-hidden="true" style="background:#fff;border:1px solid oklch(89% 0.012 250);border-radius:18px;padding:2.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="color:oklch(55% 0.14 250);letter-spacing:.1em">★★★★★</span><span style="font-size:.75rem;color:oklch(55% 0.14 250);background:oklch(94% 0.02 250);padding:.25rem .7rem;border-radius:100px;font-weight:600">✓ Avis vérifié</span></div>
+      <p style="color:oklch(38% 0.02 255);font-style:italic;font-size:1rem;margin-bottom:1.5rem">"J'ai enfin pu voir ma fille en visio. C'était un vrai blocage pour moi. Maintenant je passe des appels vidéo chaque semaine."</p>
+      <div style="display:flex;align-items:center;gap:.9rem;border-top:1px solid oklch(93% 0.01 250);padding-top:1.1rem">
+        <div style="width:42px;height:42px;border-radius:50%;background:oklch(94% 0.02 250);color:oklch(55% 0.14 250);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600">T</div>
+        <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Thérèse, 70 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Yverdon-les-Bains</div></div>
+      </div>
+    </div>
+    <div class="cs-avis-card" aria-hidden="true" style="background:#fff;border:1px solid oklch(89% 0.012 250);border-radius:18px;padding:2.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="color:oklch(55% 0.14 250);letter-spacing:.1em">★★★★★</span><span style="font-size:.75rem;color:oklch(55% 0.14 250);background:oklch(94% 0.02 250);padding:.25rem .7rem;border-radius:100px;font-weight:600">✓ Avis vérifié</span></div>
+      <p style="color:oklch(38% 0.02 255);font-style:italic;font-size:1rem;margin-bottom:1.5rem">"Je voulais réserver mes billets de train tout seul. On m'a montré pas à pas, sans me presser. Un service vraiment humain."</p>
+      <div style="display:flex;align-items:center;gap:.9rem;border-top:1px solid oklch(93% 0.01 250);padding-top:1.1rem">
+        <div style="width:42px;height:42px;border-radius:50%;background:oklch(94% 0.02 250);color:oklch(55% 0.14 250);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600">JP</div>
+        <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Jean-Pierre, 84 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Morges</div></div>
+      </div>
+    </div>
+    <div class="cs-avis-card" aria-hidden="true" style="background:#fff;border:1px solid oklch(89% 0.012 250);border-radius:18px;padding:2.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="color:oklch(55% 0.14 250);letter-spacing:.1em">★★★★★</span><span style="font-size:.75rem;color:oklch(55% 0.14 250);background:oklch(94% 0.02 250);padding:.25rem .7rem;border-radius:100px;font-weight:600">✓ Avis vérifié</span></div>
+      <p style="color:oklch(38% 0.02 255);font-style:italic;font-size:1rem;margin-bottom:1.5rem">"J'avais tous mes mots de passe sur papier et je m'y perdais. On m'a montré comment les gérer en sécurité. Vraiment gagné en autonomie."</p>
+      <div style="display:flex;align-items:center;gap:.9rem;border-top:1px solid oklch(93% 0.01 250);padding-top:1.1rem">
+        <div style="width:42px;height:42px;border-radius:50%;background:oklch(94% 0.02 250);color:oklch(55% 0.14 250);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600">M</div>
+        <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Mireille, 75 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Nyon</div></div>
+      </div>
+    </div>
+    <div class="cs-avis-card" aria-hidden="true" style="background:#fff;border:1px solid oklch(89% 0.012 250);border-radius:18px;padding:2.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="color:oklch(55% 0.14 250);letter-spacing:.1em">★★★★★</span><span style="font-size:.75rem;color:oklch(55% 0.14 250);background:oklch(94% 0.02 250);padding:.25rem .7rem;border-radius:100px;font-weight:600">✓ Avis vérifié</span></div>
+      <p style="color:oklch(38% 0.02 255);font-style:italic;font-size:1rem;margin-bottom:1.5rem">"Je savais utiliser mon téléphone pour appeler, mais pour le reste, je demandais toujours de l'aide à mes enfants. Luigi a pris le temps de tout m'expliquer avec beaucoup de patience. Aujourd'hui, je sais envoyer des photos et faire des appels vidéo avec mes petits-enfants. J'apprécie particulièrement le fait qu'il se déplace à domicile."</p>
+      <div style="display:flex;align-items:center;gap:.9rem;border-top:1px solid oklch(93% 0.01 250);padding-top:1.1rem">
+        <div style="width:42px;height:42px;border-radius:50%;background:oklch(94% 0.02 250);color:oklch(55% 0.14 250);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600">C</div>
+        <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Christian, 67 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Cossonay</div></div>
+      </div>
+    </div>
+    <div class="cs-avis-card" aria-hidden="true" style="background:#fff;border:1px solid oklch(89% 0.012 250);border-radius:18px;padding:2.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="color:oklch(55% 0.14 250);letter-spacing:.1em">★★★★★</span><span style="font-size:.75rem;color:oklch(55% 0.14 250);background:oklch(94% 0.02 250);padding:.25rem .7rem;border-radius:100px;font-weight:600">✓ Avis vérifié</span></div>
+      <p style="color:oklch(38% 0.02 255);font-style:italic;font-size:1rem;margin-bottom:1.5rem">"À la retraite, je me suis retrouvée un peu dépassée par toutes ces démarches sur Internet. Luigi m'a expliqué comment gérer mes e-mails, classer mes documents et effectuer certaines démarches en ligne. Les explications sont simples et adaptées à mon rythme. Une personne sympathique, compétente et très à l'écoute."</p>
+      <div style="display:flex;align-items:center;gap:.9rem;border-top:1px solid oklch(93% 0.01 250);padding-top:1.1rem">
+        <div style="width:42px;height:42px;border-radius:50%;background:oklch(94% 0.02 250);color:oklch(55% 0.14 250);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600">S</div>
+        <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Sonia, 69 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Montreux</div></div>
+      </div>
+    </div>
+    <div class="cs-avis-card" aria-hidden="true" style="background:#fff;border:1px solid oklch(89% 0.012 250);border-radius:18px;padding:2.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="color:oklch(55% 0.14 250);letter-spacing:.1em">★★★★★</span><span style="font-size:.75rem;color:oklch(55% 0.14 250);background:oklch(94% 0.02 250);padding:.25rem .7rem;border-radius:100px;font-weight:600">✓ Avis vérifié</span></div>
+      <p style="color:oklch(38% 0.02 255);font-style:italic;font-size:1rem;margin-bottom:1.5rem">"J'avais toujours peur de faire une mauvaise manipulation sur ma tablette. Grâce à cet accompagnement, je comprends mieux son fonctionnement et je sais reconnaître les messages suspects. J'ai particulièrement apprécié de pouvoir poser toutes mes questions sans me sentir ridicule. Je recommande volontiers ClicSenior aux personnes de mon âge."</p>
+      <div style="display:flex;align-items:center;gap:.9rem;border-top:1px solid oklch(93% 0.01 250);padding-top:1.1rem">
+        <div style="width:42px;height:42px;border-radius:50%;background:oklch(94% 0.02 250);color:oklch(55% 0.14 250);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600">D</div>
+        <div><div style="font-weight:600;font-size:.95rem;color:oklch(22% 0.03 255)">Dominique, 58 ans</div><div style="font-size:.82rem;color:oklch(45% 0.02 255)">Prilly</div></div>
+      </div>
+    </div>
   </div>
   </div>
 </section>
@@ -970,27 +1020,6 @@ class Component extends DCLogic {
   componentDidMount() {
     window.addEventListener('scroll', this.handleScroll, { passive: true });
 
-    // Carrousel des avis : defilement automatique de droite a gauche, en boucle.
-    const track = document.getElementById('cs-avis-track');
-    if (track) {
-      const wrap = track.parentElement;
-      const originaux = Array.from(track.querySelectorAll('.cs-avis-card'));
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 32;
-      const largeurSet = () => originaux.reduce((t, c) => t + c.offsetWidth + gap, 0);
-      // Repeter les avis jusqu'a remplir l'ecran, puis doubler le tout pour une boucle sans saut.
-      let set = originaux.slice();
-      while (set.reduce((t, c) => t + c.offsetWidth + gap, 0) < wrap.clientWidth + 400 && originaux.length) {
-        originaux.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); track.appendChild(k); set.push(k); });
-      }
-      set.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); track.appendChild(k); });
-      track.style.setProperty('--cs-avis-demi-gap', (gap / 2) + 'px');
-      // Vitesse constante : environ 20 px par seconde, quel que soit le nombre d'avis.
-      const distance = set.length * (originaux[0].offsetWidth + gap);
-      track.style.setProperty('--cs-avis-duree', Math.max(40, distance / 20) + 's');
-      // Pause au toucher sur mobile.
-      wrap.addEventListener('touchstart', () => wrap.classList.add('pause'), { passive: true });
-      wrap.addEventListener('touchend', () => wrap.classList.remove('pause'), { passive: true });
-    }
 
     // Sections: gentle opacity-only fade (no transform, so it never fights with staggered children below).
     this._sections = Array.from(document.querySelectorAll('section'));
